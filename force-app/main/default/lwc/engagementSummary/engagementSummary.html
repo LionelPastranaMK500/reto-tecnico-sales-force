@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Engagement Summary" icon-name="custom:custom18">
+        
+        <!-- Button in the header of the card -->
+        <lightning-button 
+            label="Quick Follow-Up Call" 
+            slot="actions" 
+            variant="brand" 
+            onclick={handleCreateTask}>
+        </lightning-button>
+        
+        <div class="slds-p-horizontal_small">
+            <!-- Spinner to show while data is loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+            </template>
+            
+            <!-- Display Data once loaded -->
+            <template if:true={engagementData}>
+                <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                        <p class="slds-text-title">Related Opportunity Amount</p>
+                        <p class="slds-text-heading_small">
+                            <!-- Format currency based on user's locale -->
+                            <lightning-formatted-number 
+                                value={engagementData.opportunityAmount} 
+                                format-style="currency" 
+                                currency-code="USD">
+                            </lightning-formatted-number>
+                        </p>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-2">
+                        <p class="slds-text-title">Completed Tasks</p>
+                        <p class="slds-text-heading_medium">{metricsData.completedTasks}</p>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-2">
+                        <p class="slds-text-title">Upcoming Events</p>
+                        <p class="slds-text-heading_medium">{metricsData.upcomingEvents}</p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Display Error if any -->
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
